@@ -1816,8 +1816,8 @@
      "select": "area"
     },
     {
-     "click": "#edit-study-area",
-     "label": "Select area on map"
+     "click": "#configure-step",
+     "label": "Configure…"
     },
     {
      "click": "#area-sized-box summary",
