@@ -31,14 +31,14 @@ const steps={
     ...(unit?[{fill:'table-unit',label:'Unit of the value (entered by you)',value:unit,dialog:'Tabular data'}]:[]),
     {click:'#table-save',label:'Apply',dialog:'Tabular data'}],
   // A STEP WHOSE RULES ARE WRITTEN HERE, reading the table, each number it reads given its unit.
-  rulesOn:({as,from,units,columns,records='table',port='subjects'})=>[
+  rulesOn:({as,from,units,columns,port='subjects'})=>[
     {add:'apply_ruleset',as},{select:as},
     // CONFIGURE… OFFERS RULES WRITTEN HERE beside the published rulesets (Fieldwork experiments 186 and 192).
     {click:'#configure-step',label:'Configure\u2026',opens:RULES},
     {choose:'ruleset-choice',label:'Ruleset',value:'authored',shown:'Write rules for this step',dialog:RULES},
     {click:'#ruleset-config #config-apply',label:'Apply',dialog:RULES},
-    {choose:'ruleset-records',label:'Records arrive as',value:records,shown:records==='table'?'A table':'Points',dialog:RULES},
     {click:'#rule-editor #config-apply',label:'Apply',dialog:RULES},
+    // WHAT THE RECORDS ARE is set by the connection, not chosen (Fieldwork 0.221).
     {connect:{from,to:as,port}},
     {select:as},
     // The rules dialog takes the connected records' ${columns} columns, and each number they read is given its unit.

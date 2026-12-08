@@ -115,13 +115,6 @@
      "dialog": "Apply ruleset"
     },
     {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
-     "dialog": "Apply ruleset"
-    },
-    {
      "click": "#rule-editor #config-apply",
      "label": "Apply",
      "dialog": "Apply ruleset"
@@ -603,13 +596,6 @@
      "dialog": "Apply ruleset"
     },
     {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
-     "dialog": "Apply ruleset"
-    },
-    {
      "click": "#rule-editor #config-apply",
      "label": "Apply",
      "dialog": "Apply ruleset"
@@ -960,13 +946,6 @@
      "dialog": "Apply ruleset"
     },
     {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
-     "dialog": "Apply ruleset"
-    },
-    {
      "click": "#rule-editor #config-apply",
      "label": "Apply",
      "dialog": "Apply ruleset"
@@ -1173,13 +1152,6 @@
      "dialog": "Apply ruleset"
     },
     {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
-     "dialog": "Apply ruleset"
-    },
-    {
      "click": "#rule-editor #config-apply",
      "label": "Apply",
      "dialog": "Apply ruleset"
@@ -1319,13 +1291,6 @@
     {
      "click": "#ruleset-config #config-apply",
      "label": "Apply",
-     "dialog": "Apply ruleset"
-    },
-    {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
      "dialog": "Apply ruleset"
     },
     {
@@ -1635,13 +1600,6 @@
     {
      "click": "#ruleset-config #config-apply",
      "label": "Apply",
-     "dialog": "Apply ruleset"
-    },
-    {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "points",
-     "shown": "Points",
      "dialog": "Apply ruleset"
     },
     {
@@ -2039,13 +1997,6 @@
     {
      "click": "#ruleset-config #config-apply",
      "label": "Apply",
-     "dialog": "Apply ruleset"
-    },
-    {
-     "choose": "ruleset-records",
-     "label": "Records arrive as",
-     "value": "table",
-     "shown": "A table",
      "dialog": "Apply ruleset"
     },
     {
