@@ -29,7 +29,7 @@ const steps={
     {tick:'table-keys',label:'Key columns',values:keys,dialog:'Tabular data'},
     ...(shape==='wide'?[{tick:'table-values',label:'Value columns',values,dialog:'Tabular data'}]:[]),
     ...(unit?[{fill:'table-unit',label:'Unit of the value (entered by you)',value:unit,dialog:'Tabular data'}]:[]),
-    {click:'#table-save',label:'Apply',dialog:'Tabular data'}],
+    {click:'#table-dialog #config-apply',label:'Apply',dialog:'Tabular data'}],
   // A STEP WHOSE RULES ARE WRITTEN HERE, reading the table, each number it reads given its unit.
   rulesOn:({as,from,units,columns,port='subjects'})=>[
     {add:'apply_ruleset',as},{select:as},
@@ -234,7 +234,7 @@ workflows.push({name:'Which clinics have the most cases?',steps:[
   {fill:'area-box-width',label:'Width (metres)',value:'10000'},
   {fill:'area-box-height',label:'Height (metres)',value:'8000'},
   {click:'#area-box-create',label:'Use sized boundary'},
-  {click:'#area-apply',label:'Apply study area'},
+  {click:'#area-dialog #config-apply',label:'Apply'},
   {add:'map_output',as:'map'},
   {connect:{from:'area',to:'map',port:'area'}},
   {connect:{from:'rules',to:'map',port:'points'}},

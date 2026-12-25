@@ -86,7 +86,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -567,7 +567,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -917,7 +917,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -1123,7 +1123,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -1811,8 +1811,8 @@
      "label": "Use sized boundary"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply"
     },
     {
      "add": "map_output",
@@ -1971,7 +1971,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
