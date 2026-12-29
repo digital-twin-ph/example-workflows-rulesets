@@ -1571,7 +1571,7 @@
     },
     {
      "file": "input-file",
-     "label": "Local file · 40 MB maximum",
+     "label": "Local file",
      "path": "data/clinic-locations.geojson"
     },
     {
