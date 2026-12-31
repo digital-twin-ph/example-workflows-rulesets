@@ -13,6 +13,7 @@ const steps={
     {click:'#new-project',label:'New project',opens:'New project'},
     {fill:'project-name-input',label:'Name',value:'Rules on synthetic data',dialog:'New project'},
     {fill:'project-subject-input',label:'Subject',value:'Every feature of Apply ruleset, on data made to reach each one',dialog:'New project'},
+    {click:'label:has(input[name="project-target-new"][value="gallery"])',label:'Gallery',dialog:'New project'},
     {click:'#project-create',label:'Create project',dialog:'New project'}],
   newWorkflow:()=>[{click:'#add-workflow',label:'Add workflow',view:'workflow'}],
   name:question=>[{fill:'workflow-name-edit',view:'project',label:'This workflow’s name — the question it answers',value:question}],
