@@ -1,6 +1,7 @@
 // Writes manual.json: the steps that build this example's four workflows in Fieldwork from an empty canvas.
-// Nothing is random; running it again gives the same file. Usage: node scripts/make-manual.mjs <data commit>
-import {writeFileSync} from 'node:fs';
+// Nothing is random; running it again gives the same file. Usage: node scripts/make-manual.mjs <data commit> [--check]
+// With --check it writes nothing and fails if manual.json is not what it would write: edit the steps here, not there.
+import {readFileSync,writeFileSync} from 'node:fs';
 
 const COMMIT=process.argv[2];
 if(!/^[0-9a-f]{40}$/.test(COMMIT??''))throw new Error('Give the full commit the data files are read from.');
@@ -19,7 +20,7 @@ const steps={
   name:question=>[{fill:'workflow-name-edit',view:'project',label:'This workflow’s name — the question it answers',value:question}],
   importTable:({as,file,shape,keys,values,value,unit})=>[
     {add:'table_input',as},{select:as},
-    {click:'#open-table',label:'Configure\u2026',opens:'Tabular data'},
+    {click:'#configure-step',label:'Configure\u2026',opens:'Tabular data'},
     {click:'#table-tab-remote',label:'From an address',dialog:'Tabular data'},
     {fill:'table-url',label:'URL of a CSV, Stata file or zip',value:RAW+file,dialog:'Tabular data'},
     {click:'#table-fetch',label:'Fetch',dialog:'Tabular data'},
@@ -29,7 +30,7 @@ const steps={
       :[]),
     {tick:'table-keys',label:'Key columns',values:keys,dialog:'Tabular data'},
     ...(shape==='wide'?[{tick:'table-values',label:'Value columns',values,dialog:'Tabular data'}]:[]),
-    ...(unit?[{fill:'table-unit',label:'Unit of the value (entered by you)',value:unit,dialog:'Tabular data'}]:[]),
+    ...(unit?[{fill:'table-unit',label:'Unit of the value',value:unit,dialog:'Tabular data'}]:[]),
     {click:'#table-dialog #config-apply',label:'Apply',dialog:'Tabular data'}],
   // A STEP WHOSE RULES ARE WRITTEN HERE, reading the table, each number it reads given its unit.
   rulesOn:({as,from,units,columns,port='subjects'})=>[
@@ -215,7 +216,7 @@ workflows.push({name:'Which clinics have the most cases?',steps:[
   {click:'#configure-step',label:'Configure…',opens:'Input data'},
   {choose:'input-mode',label:'Input method',value:'geojson',shown:'Import GeoJSON'},
   {file:'input-file',label:'Local file',path:'data/clinic-locations.geojson'},
-  {click:'#input-apply',label:'Save Edits'},
+  {click:'#config-apply',label:'Apply'},
   // The counts are offered as a category, because the file stores them as text. Say what they are.
   ...steps.rulesOn({as:'rules',from:'clinics',units:{},columns:2,records:'points'}),
   {choose:'[aria-label="Kind of cases"]',label:'Kind of cases',value:'number',shown:'number',dialog:RULES},
@@ -227,7 +228,7 @@ workflows.push({name:'Which clinics have the most cases?',steps:[
   ...steps.keep(),
   {note:'A map places points inside, on or outside an area: a box around the clinics, 10 by 8 km.'},
   {add:'study_area',as:'area'},{select:'area'},
-  {click:'#edit-study-area',label:'Select area on map'},
+  {click:'#configure-step',label:'Configure\u2026'},
   {click:'#area-sized-box summary',label:'Set a shape by centre coordinates'},
   {choose:'area-box-shape',label:'Shape',value:'rectangle'},
   {fill:'area-box-lon',label:'Centre longitude',value:'0.031'},
@@ -311,8 +312,17 @@ workflows.push({name:'Which suspected cases meet the case definition?',steps:[
   {see:'three clinically compatible by their symptoms, 18.8% of the sixteen',check:'18.8'},
   {see:'two that could not be classified',check:'Cannot be classified'}]});
 
-writeFileSync(new URL('../manual.json',import.meta.url),JSON.stringify({
+const MANUAL=new URL('../manual.json',import.meta.url);
+const text=JSON.stringify({
   schema:'fieldwork/worked-example-manual/1',example:'urn:fieldwork:example:workflows-rulesets',
   intro:'Each workflow reads a made-up table from this repository, at a fixed commit, and builds its rules in Apply ruleset’s dialog. Start from an empty canvas: Project, then New project.',
-  workflows},null,1)+'\n');
+  workflows},null,1)+'\n';
+if(process.argv.includes('--check')){
+  const committed=readFileSync(MANUAL,'utf8');
+  if(committed===text){console.log('manual.json is what this script writes.');process.exit(0);}
+  const a=committed.split('\n'),b=text.split('\n'),i=a.findIndex((line,n)=>line!==b[n]);
+  console.error(`manual.json differs from what this script writes, first at line ${i+1}:\n  manual.json: ${a[i]}\n  this script: ${b[i]}`);
+  process.exit(1);
+}
+writeFileSync(MANUAL,text);
 console.log('wrote manual.json:',workflows.map(w=>`${w.name} (${w.steps.length} steps)`).join('; '));

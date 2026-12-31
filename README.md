@@ -22,6 +22,10 @@ shows in its Manual tab. Each workflow reads one data set from this repository: 
 
 [fieldwork-project.json.gz](fieldwork-project.json.gz) is the project as the manual builds it, exported from Fieldwork.
 
+[scripts/make-manual.mjs](scripts/make-manual.mjs) writes manual.json, given the commit the tables are read from. To change
+a step, change it there and run the script again. `node scripts/make-manual.mjs <commit> --check` writes nothing and fails
+if manual.json is not what the script would write.
+
 **All the data are made up.** No person, place or count is real. Every value is written in
 [scripts/make-data.mjs](scripts/make-data.mjs), and nothing is random, so running it again gives the same files.
 
